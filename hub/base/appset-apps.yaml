@@ -1,0 +1,43 @@
+# One Application per (product cluster x service). The hub looks at each registered cluster's `product` and `env`
+# labels, then finds that product's services in the GitOps repository:
+#     products/<product>/<service>/overlays/<env>
+# A product therefore only ever deploys to its own clusters, and only its own folders.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: product-apps
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - matrix:
+        generators:
+          - clusters:
+              selector:
+                matchLabels:
+                  env: REPLACED-BY-OVERLAY
+                matchExpressions:
+                  - key: product
+                    operator: Exists
+          - git:
+              repoURL: https://github.com/guhasourav1990-art/gitops-apps
+              revision: main
+              directories:
+                - path: 'products/{{index .metadata.labels "product"}}/*/overlays/{{index .metadata.labels "env"}}'
+  template:
+    metadata:
+      name: '{{index .path.segments 2}}-{{index .metadata.labels "env"}}'
+      labels:
+        platform/kind: product-app
+        product: '{{index .metadata.labels "product"}}'
+    spec:
+      project: '{{index .metadata.labels "product"}}'
+      source:
+        repoURL: https://github.com/guhasourav1990-art/gitops-apps
+        targetRevision: main
+        path: '{{.path.path}}'
+      destination:
+        server: '{{.server}}'
+        namespace: '{{index .metadata.labels "product"}}'
+      syncPolicy: {}

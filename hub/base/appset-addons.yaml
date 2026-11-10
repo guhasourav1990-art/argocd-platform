@@ -1,0 +1,51 @@
+# One Application per (cluster x add-on). Adding a folder under addons/ with an addon.yaml installs it on every
+# cluster labelled addons=enabled in this environment. Removing the folder removes it.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: cluster-addons
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - matrix:
+        generators:
+          - clusters:
+              selector:
+                matchLabels:
+                  addons: enabled
+                  env: REPLACED-BY-OVERLAY
+          - git:
+              repoURL: https://github.com/guhasourav1990-art/argocd-platform
+              revision: main
+              files:
+                - path: "addons/*/addon.yaml"
+  template:
+    metadata:
+      name: '{{.name}}-{{.addon.name}}'
+      labels:
+        platform/kind: addon
+    spec:
+      project: platform-addons
+      sources:
+        - repoURL: '{{.addon.repoURL}}'
+          chart: '{{.addon.chart}}'
+          targetRevision: '{{.addon.version}}'
+          helm:
+            releaseName: '{{.addon.name}}'
+            ignoreMissingValueFiles: true
+            # Every add-on receives the cluster's name. Charts that do not use it ignore it.
+            parameters:
+              - name: clusterName
+                value: '{{.name}}'
+            valueFiles:
+              - '$values/addons/{{.addon.name}}/values.yaml'
+              - '$values/addons/{{.addon.name}}/values-{{index .metadata.labels "env"}}.yaml'
+        - repoURL: https://github.com/guhasourav1990-art/argocd-platform
+          targetRevision: main
+          ref: values
+      destination:
+        server: '{{.server}}'
+        namespace: '{{.addon.namespace}}'
+      syncPolicy: {}

@@ -1,0 +1,5 @@
+# Canary and blue-green releases with automatic analysis and rollback.
+controller:
+  replicas: 2
+dashboard:
+  enabled: false

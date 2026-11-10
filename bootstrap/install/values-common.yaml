@@ -1,0 +1,67 @@
+# Shared by every environment's hub. Chart: argo/argo-cd. Environment files add only what differs.
+# Everything here is a placeholder: the domain, the group names, the issuer.
+
+global:
+  domain: argocd.example.com
+
+configs:
+  params:
+    # TLS ends at the load balancer in front of the hub, so the server itself speaks plain HTTP inside the cluster.
+    server.insecure: true
+
+  cm:
+    # Annotation tracking survives tools that rewrite labels and avoids label-selector collisions.
+    application.resourceTrackingMethod: annotation
+    # Disable the web terminal: nobody should get a shell in a workload through the hub.
+    exec.enabled: "false"
+    # How often the hub compares Git with each cluster.
+    timeout.reconciliation: 180s
+    # Single sign-on through the company identity provider. Values are placeholders.
+    oidc.config: |
+      name: Company SSO
+      issuer: https://sso.example.com
+      clientID: argocd-hub
+      clientSecret: $oidc.clientSecret
+      requestedScopes: ["openid", "profile", "email", "groups"]
+
+  rbac:
+    # Nobody can change anything unless a group grants it.
+    policy.default: role:readonly
+    policy.csv: |
+      g, platform-admins, role:admin
+      p, role:release-manager, applications, sync, */*, allow
+      p, role:release-manager, applications, get, */*, allow
+      g, release-managers, role:release-manager
+
+dex:
+  # The identity provider handles sign-in directly (OIDC above), so the bundled one is off.
+  enabled: false
+
+controller:
+  replicas: 1
+  metrics:
+    enabled: true
+
+repoServer:
+  replicas: 2
+  metrics:
+    enabled: true
+
+server:
+  replicas: 2
+  metrics:
+    enabled: true
+  ingress:
+    enabled: true
+    ingressClassName: alb
+    annotations:
+      alb.ingress.kubernetes.io/scheme: internal
+      alb.ingress.kubernetes.io/target-type: ip
+      alb.ingress.kubernetes.io/backend-protocol: HTTP
+      alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
+
+applicationSet:
+  replicas: 2
+
+redis-ha:
+  enabled: false

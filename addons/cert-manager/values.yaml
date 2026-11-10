@@ -1,0 +1,4 @@
+# Issues and renews TLS certificates automatically.
+crds:
+  enabled: true
+replicaCount: 2

@@ -1,0 +1,6 @@
+addon:
+  name: argo-rollouts
+  repoURL: https://argoproj.github.io/argo-helm
+  chart: argo-rollouts
+  version: 2.37.7
+  namespace: argo-rollouts

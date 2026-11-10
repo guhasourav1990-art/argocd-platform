@@ -1,0 +1,9 @@
+# Admission policy engine: refuses workloads that break the rules (no root, no latest tag, required labels).
+admissionController:
+  replicas: 1
+backgroundController:
+  replicas: 1
+cleanupController:
+  replicas: 1
+reportsController:
+  replicas: 1

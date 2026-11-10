@@ -1,0 +1,11 @@
+# stage: production-shaped on a smaller budget.
+global:
+  domain: argocd.stage.example.com
+
+controller:
+  resources:
+    requests: { cpu: 500m, memory: 1Gi }
+    limits: { memory: 2Gi }
+
+redis-ha:
+  enabled: true

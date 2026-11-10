@@ -1,0 +1,6 @@
+addon:
+  name: external-secrets
+  repoURL: https://charts.external-secrets.io
+  chart: external-secrets
+  version: 0.10.4
+  namespace: external-secrets

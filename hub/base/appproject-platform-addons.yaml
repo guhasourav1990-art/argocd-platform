@@ -1,0 +1,23 @@
+# The project for platform-owned add-ons. It is deliberately broad (add-ons install cluster-wide
+# components), so only the platform team may change this repository.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: platform-addons
+  namespace: argocd
+spec:
+  description: Cluster add-ons owned by the platform team
+  sourceRepos:
+    - https://github.com/guhasourav1990-art/argocd-platform
+    - https://aws.github.io/eks-charts
+    - https://charts.external-secrets.io
+    - https://charts.jetstack.io
+    - https://kubernetes-sigs.github.io/metrics-server
+    - https://kyverno.github.io/kyverno
+    - https://argoproj.github.io/argo-helm
+  destinations:
+    - server: "*"
+      namespace: "*"
+  clusterResourceWhitelist:
+    - group: "*"
+      kind: "*"

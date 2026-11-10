@@ -1,0 +1,8 @@
+# Creates load balancers for Ingress and Service objects. clusterName is supplied per cluster by the ApplicationSet.
+region: us-east-1
+serviceAccount:
+  name: aws-load-balancer-controller
+  annotations:
+    # Role for the controller, created with the cluster (workload identity). Placeholder account id.
+    eks.amazonaws.com/role-arn: arn:aws:iam::111111111111:role/aws-load-balancer-controller
+replicaCount: 2

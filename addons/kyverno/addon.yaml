@@ -1,0 +1,6 @@
+addon:
+  name: kyverno
+  repoURL: https://kyverno.github.io/kyverno
+  chart: kyverno
+  version: 3.2.7
+  namespace: kyverno

@@ -1,0 +1,2 @@
+# Provides the CPU and memory numbers that autoscaling needs.
+replicas: 2

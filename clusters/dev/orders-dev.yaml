@@ -1,0 +1,28 @@
+# Registers a PRODUCT cluster with its environment's hub. Copy, rename, fill in, open a pull request.
+# The hub reaches the cluster by assuming an IAM role (awsAuthConfig): there is no stored token or password.
+# caData is the cluster's public certificate authority, safe to store; take it from the cluster description.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-orders-dev            # cluster-<cluster name>
+  namespace: argocd
+  labels:
+    argocd.argoproj.io/secret-type: cluster
+    env: dev                          # which environment's hub manages it: dev, stage or prod
+    product: orders                   # which product owns it; the product-apps set uses this
+    addons: enabled                   # install the platform add-ons on it
+type: Opaque
+stringData:
+  name: orders-dev
+  server: https://REPLACE-WITH-CLUSTER-ENDPOINT.eks.us-east-1.amazonaws.com
+  config: |
+    {
+      "awsAuthConfig": {
+        "clusterName": "orders-dev",
+        "roleARN": "arn:aws:iam::444444444444:role/ArgoCDClusterAccess"
+      },
+      "tlsClientConfig": {
+        "insecure": false,
+        "caData": "REPLACE-WITH-BASE64-CA"
+      }
+    }

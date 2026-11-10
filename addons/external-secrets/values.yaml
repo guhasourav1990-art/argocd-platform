@@ -1,0 +1,6 @@
+# Copies secrets from the cloud secret store into Kubernetes Secrets, so no secret lives in Git.
+installCRDs: true
+replicaCount: 2
+serviceAccount:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::111111111111:role/external-secrets

@@ -1,0 +1,17 @@
+# The hub also runs add-ons on ITSELF. Label its built-in cluster entry so the add-on set picks it up.
+# The hub is a platform cluster, not a product one, so it has no `product` label: no product apps land here.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-in-cluster
+  namespace: argocd
+  labels:
+    argocd.argoproj.io/secret-type: cluster
+    env: dev
+    addons: enabled
+type: Opaque
+stringData:
+  name: platform-dev
+  server: https://kubernetes.default.svc
+  config: |
+    { "tlsClientConfig": { "insecure": false } }

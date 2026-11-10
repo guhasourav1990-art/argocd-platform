@@ -1,0 +1,17 @@
+# dev: small and cheap. One of everything that can be one.
+global:
+  domain: argocd.dev.example.com
+
+controller:
+  resources:
+    requests: { cpu: 250m, memory: 512Mi }
+    limits: { memory: 1Gi }
+
+repoServer:
+  replicas: 1
+
+server:
+  replicas: 1
+
+applicationSet:
+  replicas: 1

@@ -1,0 +1,22 @@
+# One project per product. It limits what the product's applications may deploy and where.
+# A new product copies this file, renames it, and opens a pull request to the platform team.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: orders
+  namespace: argocd
+spec:
+  description: The orders product
+  sourceRepos:
+    - https://github.com/guhasourav1990-art/gitops-apps
+  destinations:
+    # Only the product's own namespace, on any cluster the platform has registered for this product.
+    - server: "*"
+      namespace: orders
+  # Namespace-scoped resources only: a product cannot create cluster roles, CRDs or namespaces.
+  clusterResourceWhitelist: []
+  namespaceResourceBlacklist:
+    - group: ""
+      kind: ResourceQuota
+    - group: ""
+      kind: LimitRange

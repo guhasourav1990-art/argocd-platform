@@ -1,0 +1,6 @@
+addon:
+  name: aws-load-balancer-controller
+  repoURL: https://aws.github.io/eks-charts
+  chart: aws-load-balancer-controller
+  version: 1.8.2
+  namespace: kube-system

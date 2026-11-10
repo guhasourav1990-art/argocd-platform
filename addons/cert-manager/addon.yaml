@@ -1,0 +1,6 @@
+addon:
+  name: cert-manager
+  repoURL: https://charts.jetstack.io
+  chart: cert-manager
+  version: v1.15.3
+  namespace: cert-manager
