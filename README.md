@@ -78,7 +78,7 @@ scripts/check.sh       renders everything and checks the rules
 | All six add-on charts exist at their pinned versions and their values render | `scripts/check.sh` | ✅ run locally |
 | Installed on a real cluster; ApplicationSets generate the expected applications | none | 🎯 not done, not claimed |
 | Matrix generator referencing the parent cluster's labels works as written | rendered only | 🎯 needs a live hub to confirm |
-| CI green on GitHub | none | 🎯 not yet run |
+| CI green on GitHub | [ci workflow](https://github.com/guhasourav1990-art/argocd-platform/actions/workflows/ci.yml) | ✅ ran in CI, green on main |
 
 ## Known gaps (on purpose, visible)
 
