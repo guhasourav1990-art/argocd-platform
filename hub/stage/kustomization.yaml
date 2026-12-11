@@ -20,4 +20,4 @@ patches:
         value: stage
       - op: replace
         path: /spec/template/spec/syncPolicy
-        value: { automated: { prune: true, selfHeal: true }, syncOptions: [CreateNamespace=true] }
+        value: { automated: { prune: true, selfHeal: true }, syncOptions: [CreateNamespace=true], managedNamespaceMetadata: { labels: { pod-security.kubernetes.io/enforce: restricted, app.kubernetes.io/part-of: '{{index .metadata.labels "product"}}' } } }

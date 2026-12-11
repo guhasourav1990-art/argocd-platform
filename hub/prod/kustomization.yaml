@@ -20,4 +20,6 @@ patches:
         value: prod
       - op: replace
         path: /spec/template/spec/syncPolicy
-        value: {}   # prod: no automatic sync. A person syncs, under a change request.
+        value: { syncOptions: [CreateNamespace=true], managedNamespaceMetadata: { labels: { pod-security.kubernetes.io/enforce: restricted, app.kubernetes.io/part-of: '{{index .metadata.labels "product"}}' } } }
+        # prod: no automatic sync (no `automated` key). A person syncs, under a change request.
+        # The platform still creates the product namespace with the restricted pod-security label.

@@ -40,4 +40,6 @@ spec:
       destination:
         server: '{{.server}}'
         namespace: '{{index .metadata.labels "product"}}'
+      # Each environment sets syncPolicy. The platform, not the product, creates the product's namespace
+      # (CreateNamespace + managedNamespaceMetadata): product projects may not create cluster-scoped resources.
       syncPolicy: {}
