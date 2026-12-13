@@ -1,0 +1,16 @@
+# Registers the kind cluster with its own ArgoCD as a product cluster for `orders` in the demo environment.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-in-cluster
+  namespace: argocd
+  labels:
+    argocd.argoproj.io/secret-type: cluster
+    env: local
+    product: orders
+type: Opaque
+stringData:
+  name: kind-demo
+  server: https://kubernetes.default.svc
+  config: |
+    { "tlsClientConfig": { "insecure": false } }

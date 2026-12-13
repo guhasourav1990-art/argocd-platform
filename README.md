@@ -76,13 +76,13 @@ scripts/check.sh       renders everything and checks the rules
 | Every manifest parses; each hub renders with the right environment and sync policy (prod never auto-syncs) | `scripts/check.sh` | ✅ run locally |
 | ArgoCD 7.6.12 renders per environment; prod is highly available (redundant server, HA Redis) | `scripts/check.sh` | ✅ run locally |
 | All six add-on charts exist at their pinned versions and their values render | `scripts/check.sh` | ✅ run locally |
-| Installed on a real cluster; ApplicationSets generate the expected applications | none | 🎯 not done, not claimed |
+| Installed on a real cluster; ApplicationSets generate the expected applications | `scripts/kind-demo.sh` (local kind cluster) | 🎯 demo written, not yet run |
 | Matrix generator referencing the parent cluster's labels works as written | rendered only | 🎯 needs a live hub to confirm |
-| CI green on GitHub | none | 🎯 not yet run |
+| CI green on GitHub | [ci workflow](https://github.com/guhasourav1990-art/argocd-platform/actions/workflows/ci.yml) | ✅ ran in CI, green on main |
 
 ## Known gaps (on purpose, visible)
 
-- **Never applied to a cluster.** A kind-based demo is a planned addition; Docker was not running when this was written.
+- **Not yet run on a cluster.** `scripts/kind-demo.sh up` installs the real dev hub on a local kind cluster, lets it deploy `orders` from gitops-apps, proves self-heal, and saves the run to `docs/kind-demo-output.txt`. It is written and lint-clean, not yet run.
 - **Hub backup and tested recovery** are described ([operations](docs/operations.md)), not rehearsed.
 - **Policies** (for the admission controller) are installed but no rule set is included yet.
 - **Single sign-on** is configured with placeholders; a real identity provider is needed.
